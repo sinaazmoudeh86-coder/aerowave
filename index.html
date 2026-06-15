@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script>
+(function(){
+  if (typeof DCLogic !== 'undefined') return;
+  var t = new URLSearchParams(location.search).get('t');
+  if (!t) return;
+  var s = document.createElement('script');
+  s.src = 'support.js?t=' + encodeURIComponent(t);
+  document.head.appendChild(s);
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  input,button,textarea{font-family:inherit}
+  input::placeholder{color:#9AAAB8}
+  input[type=checkbox]{accent-color:#275674}
+  ::selection{background:rgba(203,219,42,0.45)}
+  @keyframes aw-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  @keyframes aw-fade{from{opacity:0}to{opacity:1}}
+  @keyframes aw-pulse{0%,100%{opacity:.5}50%{opacity:1}}
+</style>
+</helmet>
+<div style="position:relative;min-height:100vh;background:#EDF1F4;color:#16314A;font-family:'Manrope',sans-serif;overflow-x:hidden">
+  <div style="position:fixed;top:0;left:0;right:0;height:6px;background:#CBDB2A;z-index:5"></div>
+  <div style="position:relative;z-index:1">
+
+  <!-- ===================== LANDING ===================== -->
+  <sc-if value="{{ isLanding }}" hint-placeholder-val="{{ true }}">
+    <div style="min-height:100vh;display:flex;flex-direction:column;padding:46px 60px 40px;max-width:1560px;margin:0 auto">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div style="background:#275674;border-radius:11px;padding:11px 18px;display:flex;align-items:center;box-shadow:0 8px 22px rgba(39,86,116,0.18)">
+          <img src="{{ logoSrc }}" alt="Aerowave Technologies" style="height:26px;display:block">
+        </div>
+        <div style="display:flex;align-items:center;gap:24px">
+          <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.16em;color:#5E7488;text-transform:uppercase">Empower You to Protect Others</div>
+          <div onClick="{{ openAdmin }}" style="font-size:13px;cursor:pointer;padding:8px 14px;border-radius:9px;border:1px solid #D2DCE3;color:#5E7488;background:#fff">Admin</div>
+        </div>
+      </div>
+
+      <div style="flex:1;display:grid;grid-template-columns:1.1fr 0.9fr;gap:56px;align-items:center;padding:24px 0">
+        <div>
+          <div style="display:inline-flex;align-items:center;gap:9px;font-family:'Space Mono',monospace;font-size:13px;letter-spacing:0.2em;color:#275674;text-transform:uppercase;margin-bottom:26px"><span style="width:24px;height:3px;background:#CBDB2A;display:inline-block"></span>SCHOOL SAFETY SCORECARD</div>
+          <h1 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(46px,5.4vw,86px);line-height:0.98;margin:0;letter-spacing:-0.03em">TAKE THE TEST.<br>WIN THE <span style="background:#CBDB2A;padding:2px 14px;border-radius:10px;display:inline-block;line-height:1.05">CUP.</span></h1>
+          <p style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;line-height:1.35;color:#5E7488;max-width:560px;margin:34px 0 0;letter-spacing:0.01em">60 SECONDS. 7 QUESTIONS. FREE YETI CUP.</p>
+          <div style="display:flex;align-items:center;gap:22px;margin-top:42px">
+            <button onClick="{{ start }}" style="display:flex;align-items:center;gap:12px;background:#CBDB2A;color:#16314A;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;border:none;border-radius:14px;padding:21px 36px;cursor:pointer;box-shadow:0 16px 36px rgba(203,219,42,0.45)" style-hover="background:#bccd1c">CLAIM MY CUP <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+            <div style="display:flex;align-items:center;gap:9px;font-family:'Space Mono',monospace;font-size:13px;color:#7E92A4;animation:aw-pulse 2.2s ease infinite">Press <span style="border:1px solid #CAD5DD;border-radius:7px;padding:4px 9px;color:#16314A;background:#fff">Enter ↵</span></div>
+          </div>
+        </div>
+
+        <div style="background:#fff;border:1px solid #DCE4EA;border-radius:26px;padding:30px 30px 26px;box-shadow:0 22px 54px rgba(39,86,116,0.13)">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+            <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;letter-spacing:0.01em">PICK YOUR CUP</div>
+            <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.14em;color:#CBA800;color:#8a9aa6">★ CONFERENCE GIFT</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+            <div onClick="{{ pickBlack }}" style="{{ blackTileStyle }}">
+              <img src="{{ tumblerBlackSrc }}" alt="Black Aerowave tumbler" style="height:208px;display:block;object-fit:contain">
+              <div style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;color:#16314A"><span style="{{ blackDot }}"></span>BLACK</div>
+            </div>
+            <div onClick="{{ pickNavy }}" style="{{ navyTileStyle }}">
+              <img src="{{ tumblerNavySrc }}" alt="Navy Aerowave tumbler" style="height:208px;display:block;object-fit:contain">
+              <div style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;color:#16314A"><span style="{{ navyDot }}"></span>NAVY</div>
+            </div>
+          </div>
+          <div style="text-align:center;font-size:14px;color:#7E92A4;margin-top:16px">AEROWAVE × YETI · 20&nbsp;OZ</div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===================== FORM ===================== -->
+  <sc-if value="{{ isForm }}" hint-placeholder-val="{{ false }}">
+    <div style="min-height:100vh;display:flex;flex-direction:column;padding:42px 60px;max-width:1060px;margin:0 auto;animation:aw-fade .3s ease">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:28px">
+        <div style="background:#275674;border-radius:9px;padding:9px 14px;display:flex"><img src="{{ logoSrc }}" alt="Aerowave" style="height:20px;display:block"></div>
+        <div onClick="{{ restart }}" style="font-size:14px;color:#5E7488;cursor:pointer">← Back</div>
+      </div>
+      <div style="background:#fff;border:1px solid #DCE4EA;border-radius:24px;padding:44px 48px;box-shadow:0 18px 44px rgba(39,86,116,0.10)">
+        <div style="font-family:'Space Mono',monospace;font-size:13px;letter-spacing:0.2em;color:#275674;margin-bottom:12px">YOUR DETAILS</div>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:36px;margin:0 0 8px;letter-spacing:-0.01em">GET YOUR SCORE</h2>
+        <p style="font-size:17px;color:#5E7488;margin:0 0 32px">INSTANT SCORE. CUP RESERVED.</p>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px">
+          <label style="display:flex;flex-direction:column;gap:9px;grid-column:1 / -1">
+            <span style="font-size:13px;font-weight:700;color:#5E7488;letter-spacing:0.03em">FULL NAME</span>
+            <input name="fullName" value="{{ form.fullName }}" onChange="{{ onField }}" placeholder="Jane Rivera" style="width:100%;padding:16px 18px;border-radius:12px;background:#F6F8FA;border:1.5px solid #D6DEE5;color:#16314A;font-size:18px" style-focus="border-color:#275674;outline:none;background:#fff">
+          </label>
+          <label style="display:flex;flex-direction:column;gap:9px;grid-column:1 / -1">
+            <span style="font-size:13px;font-weight:700;color:#5E7488;letter-spacing:0.03em">SCHOOL DISTRICT / ORGANIZATION</span>
+            <input name="org" value="{{ form.org }}" onChange="{{ onField }}" placeholder="Lone Star ISD" style="width:100%;padding:16px 18px;border-radius:12px;background:#F6F8FA;border:1.5px solid #D6DEE5;color:#16314A;font-size:18px" style-focus="border-color:#275674;outline:none;background:#fff">
+          </label>
+          <label style="display:flex;flex-direction:column;gap:9px">
+            <span style="font-size:13px;font-weight:700;color:#5E7488;letter-spacing:0.03em">EMAIL</span>
+            <input name="email" type="email" value="{{ form.email }}" onChange="{{ onField }}" placeholder="jane@lonestarisd.org" style="width:100%;padding:16px 18px;border-radius:12px;background:#F6F8FA;border:1.5px solid #D6DEE5;color:#16314A;font-size:18px" style-focus="border-color:#275674;outline:none;background:#fff">
+          </label>
+          <label style="display:flex;flex-direction:column;gap:9px">
+            <span style="font-size:13px;font-weight:700;color:#5E7488;letter-spacing:0.03em">MOBILE NUMBER <span style="color:#9AAAB8;font-weight:500">(optional)</span></span>
+            <input name="mobile" type="tel" value="{{ form.mobile }}" onChange="{{ onField }}" placeholder="(512) 555-0148" style="width:100%;padding:16px 18px;border-radius:12px;background:#F6F8FA;border:1.5px solid #D6DEE5;color:#16314A;font-size:18px" style-focus="border-color:#275674;outline:none;background:#fff">
+          </label>
+        </div>
+
+        <label style="display:flex;gap:14px;align-items:flex-start;cursor:pointer;margin-top:26px;padding:16px 18px;border-radius:12px;background:#F6F8FA;border:1px solid #E1E8EE">
+          <input type="checkbox" name="consent" checked="{{ form.consent }}" onChange="{{ onField }}" style="width:22px;height:22px;margin-top:1px;flex:none">
+          <span style="font-size:15px;color:#3F5870;line-height:1.5">I agree to be contacted by Aerowave Technologies about school safety, radio communications, and security solutions.</span>
+        </label>
+
+        <sc-if value="{{ formError }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:18px;padding:13px 17px;border-radius:11px;background:rgba(207,75,51,0.10);border:1px solid rgba(207,75,51,0.35);color:#CF4B33;font-size:15px;font-weight:600">{{ formError }}</div>
+        </sc-if>
+
+        <div style="display:flex;align-items:center;gap:20px;margin-top:30px">
+          <button onClick="{{ submitForm }}" style="display:flex;align-items:center;gap:11px;background:#CBDB2A;color:#16314A;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;border:none;border-radius:13px;padding:18px 32px;cursor:pointer;box-shadow:0 14px 30px rgba(203,219,42,0.4)" style-hover="background:#bccd1c">START <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+          <div style="font-family:'Space Mono',monospace;font-size:13px;color:#7E92A4">Press Enter ↵ to continue</div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===================== QUIZ ===================== -->
+  <sc-if value="{{ isQuiz }}" hint-placeholder-val="{{ false }}">
+    <div style="min-height:100vh;display:flex;flex-direction:column;padding:40px 60px 34px;max-width:1180px;margin:0 auto">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+        <div style="background:#275674;border-radius:9px;padding:9px 14px;display:flex"><img src="{{ logoSrc }}" alt="Aerowave" style="height:20px;display:block"></div>
+        <div style="font-family:'Space Mono',monospace;font-size:15px;letter-spacing:0.12em;color:#5E7488">QUESTION <span style="color:#275674;font-weight:700">{{ qNumber }}</span> / {{ totalQ }}</div>
+      </div>
+      <div style="height:9px;border-radius:999px;background:#DCE4EA;overflow:hidden;margin-bottom:6px">
+        <div style="height:100%;background:linear-gradient(90deg,#CBDB2A,#b3c318);border-radius:999px;transition:width .4s cubic-bezier(.4,0,.2,1);width:{{ progressPct }}"></div>
+      </div>
+
+      <div key="{{ qKey }}" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:26px;padding:18px 0;animation:aw-rise .34s ease both">
+        <div style="display:flex;align-items:center;gap:12px;color:#275674">
+          {{ questionIcon }}
+          <span style="font-family:'Space Mono',monospace;font-size:13px;letter-spacing:0.2em;text-transform:uppercase">{{ qCategory }}</span>
+        </div>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(30px,3.6vw,46px);line-height:1.16;margin:0;max-width:980px;letter-spacing:-0.01em;text-wrap:balance">{{ qText }}</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(440px,1fr));gap:15px;margin-top:4px">
+          <sc-for list="{{ currentOptions }}" as="option" hint-placeholder-count="4">
+            <div onClick="{{ option.onSelect }}" style="{{ option.cardStyle }}">
+              <div style="{{ option.badgeStyle }}">{{ option.badge }}</div>
+              <div style="flex:1;font-size:22px;font-weight:600;line-height:1.3;color:#16314A">{{ option.label }}</div>
+              <sc-if value="{{ option.selected }}" hint-placeholder-val="{{ false }}">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#275674" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M20 6L9 17l-5-5"></path></svg>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;padding-top:12px">
+        <button onClick="{{ prev }}" style="background:#fff;color:#5E7488;border:1px solid #D2DCE3;border-radius:11px;padding:13px 22px;font-size:16px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:9px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"></path></svg> Back</button>
+        <div style="font-family:'Space Mono',monospace;font-size:13px;color:#8a9aa6;letter-spacing:0.06em">Press 1–{{ optionCount }} to choose</div>
+        <button onClick="{{ next }}" style="{{ nextStyle }}">{{ nextLabel }} <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===================== RESULTS ===================== -->
+  <sc-if value="{{ isResults }}" hint-placeholder-val="{{ false }}">
+    <div style="min-height:100vh;display:flex;flex-direction:column;padding:42px 60px;max-width:1380px;margin:0 auto;animation:aw-fade .35s ease">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:26px">
+        <div style="background:#275674;border-radius:9px;padding:9px 14px;display:flex"><img src="{{ logoSrc }}" alt="Aerowave" style="height:20px;display:block"></div>
+        <button onClick="{{ restart }}" style="background:#fff;color:#5E7488;border:1px solid #D2DCE3;border-radius:10px;padding:10px 18px;font-size:14px;font-weight:600;cursor:pointer">↺ RESTART</button>
+      </div>
+
+      <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:30px">
+      <div style="display:grid;grid-template-columns:0.82fr 1.18fr 0.9fr;gap:44px;align-items:center">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:20px">
+          <div style="position:relative;width:230px;height:230px;border-radius:50%;background:{{ result.ringBg }};display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(39,86,116,0.12)">
+            <div style="width:182px;height:182px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px">
+              <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:66px;line-height:1;color:#16314A">{{ result.total }}</div>
+              <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.16em;color:#8a9aa6">OUT OF 21</div>
+            </div>
+          </div>
+          <div style="background:{{ result.softColor }};color:{{ result.color }};border:1px solid {{ result.color }};padding:11px 24px;border-radius:999px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:21px">{{ result.category }}</div>
+          <div style="text-align:center;font-size:15px;color:#5E7488">{{ result.name }} · {{ result.org }}</div>
+        </div>
+
+        <div>
+          <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:33px;margin:0 0 14px;letter-spacing:-0.01em;text-wrap:balance">{{ result.firstName }}, HERE'S YOUR SCORE.</h2>
+          <p style="font-size:18px;line-height:1.55;color:#5E7488;margin:0 0 28px;max-width:620px">{{ result.explanation }}</p>
+          <div style="display:flex;flex-direction:column;gap:17px;margin-bottom:26px">
+            <sc-for list="{{ result.areas }}" as="area" hint-placeholder-count="3">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:15px;margin-bottom:8px"><span style="font-weight:600;color:#16314A">{{ area.label }}</span><span style="font-family:'Space Mono',monospace;color:#5E7488">{{ area.score }}</span></div>
+                <div style="height:11px;border-radius:999px;background:#DCE4EA;overflow:hidden"><div style="height:100%;border-radius:999px;background:{{ area.color }};width:{{ area.pct }}"></div></div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display:flex;align-items:center;gap:11px;padding:15px 18px;border-radius:12px;background:rgba(39,86,116,0.06);border:1px solid rgba(39,86,116,0.14)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#275674" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V18h6v-1.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"></path></svg>
+            <div style="font-size:15px;color:#3F5870"><strong style="color:#16314A">NEXT STEP:</strong> {{ result.nextStep }}</div>
+          </div>
+        </div>
+
+        <div style="background:#275674;border-radius:24px;padding:26px 26px 24px;display:flex;flex-direction:column;align-items:center;gap:14px;box-shadow:0 22px 50px rgba(39,86,116,0.22)">
+          <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.2em;color:#CBDB2A">★ YOU EARNED IT</div>
+          <img src="{{ selectedTumblerSrc }}" alt="Aerowave tumbler" style="height:208px;display:block;object-fit:contain;filter:drop-shadow(0 14px 22px rgba(0,0,0,0.3))">
+          <div style="display:flex;gap:8px">
+            <button onClick="{{ pickBlack }}" style="{{ resBlackSw }}">BLACK</button>
+            <button onClick="{{ pickNavy }}" style="{{ resNavySw }}">NAVY</button>
+          </div>
+          <button style="width:100%;background:#CBDB2A;color:#16314A;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;border:none;border-radius:13px;padding:16px;cursor:pointer" style-hover="background:#bccd1c">CLAIM MY CUP</button>
+          <div style="font-family:'Space Mono',monospace;font-size:11px;color:#A9C0D2;text-align:center;letter-spacing:0.04em">SHOW THIS AT THE BOOTH</div>
+        </div>
+      </div>
+      <div style="background:linear-gradient(120deg,#16314A,#275674);border-radius:22px;padding:28px 38px;display:flex;align-items:center;gap:34px;box-shadow:0 22px 50px rgba(39,86,116,0.22);position:relative;overflow:hidden">
+        <div style="position:absolute;top:0;left:0;right:0;height:5px;background:#CBDB2A"></div>
+        <div style="background:#fff;border-radius:18px;flex:none;width:150px;height:150px;display:flex;align-items:center;justify-content:center">
+          <sc-if value="{{ hasQR }}" hint-placeholder-val="{{ false }}"><img src="{{ qrSrc }}" alt="Book your free coverage verification" style="width:126px;height:126px;display:block"></sc-if>
+          <sc-if value="{{ noQR }}" hint-placeholder-val="{{ true }}"><div style="font-family:'Space Mono',monospace;font-size:10px;color:#8a9aa6;text-align:center">QR<br>LOADING…</div></sc-if>
+        </div>
+        <div style="flex:1;min-width:0">
+          <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.2em;color:#CBDB2A;margin-bottom:9px">FREE · 15 MINUTES · NO PRESSURE</div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(24px,2.5vw,36px);line-height:1.04;color:#fff;letter-spacing:-0.01em">SCAN TO BOOK YOUR COVERAGE VERIFICATION</div>
+          <div style="font-size:15px;color:#A9C0D2;margin-top:10px">Point your phone camera at the code · aerowavetech.com/appointment-gen</div>
+        </div>
+        <a href="https://aerowavetech.com/appointment-gen" target="_blank" rel="noopener" style="flex:none;text-decoration:none;background:#CBDB2A;color:#16314A;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;border-radius:12px;padding:16px 28px" style-hover="background:#bccd1c">BOOK NOW</a>
+      </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===================== ADMIN LOGIN ===================== -->
+  <sc-if value="{{ isAdminLogin }}" hint-placeholder-val="{{ false }}">
+    <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px;animation:aw-fade .25s ease">
+      <div style="background:#fff;border:1px solid #DCE4EA;border-radius:22px;padding:40px 44px;width:430px;max-width:100%;box-shadow:0 22px 54px rgba(39,86,116,0.14)">
+        <div style="background:#275674;border-radius:9px;padding:9px 14px;display:inline-flex;margin-bottom:22px"><img src="{{ logoSrc }}" alt="Aerowave" style="height:20px;display:block"></div>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:26px;margin:0 0 6px;letter-spacing:-0.01em">ADMIN ACCESS</h2>
+        <p style="font-size:15px;color:#5E7488;margin:0 0 22px">Enter the password to view submissions.</p>
+        <input type="password" value="{{ adminPw }}" onChange="{{ onAdminPw }}" placeholder="Password" style="width:100%;padding:15px 16px;border-radius:11px;background:#F6F8FA;border:1.5px solid #D6DEE5;color:#16314A;font-size:17px" style-focus="border-color:#275674;outline:none;background:#fff">
+        <sc-if value="{{ adminPwError }}" hint-placeholder-val="{{ false }}"><div style="margin-top:12px;color:#CF4B33;font-size:14px;font-weight:600">{{ adminPwError }}</div></sc-if>
+        <div style="display:flex;gap:12px;margin-top:22px">
+          <button onClick="{{ submitAdminPw }}" style="flex:1;background:#CBDB2A;color:#16314A;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;border:none;border-radius:11px;padding:14px;cursor:pointer" style-hover="background:#bccd1c">UNLOCK</button>
+          <button onClick="{{ closeAdmin }}" style="background:#fff;color:#5E7488;border:1px solid #D2DCE3;border-radius:11px;padding:14px 20px;font-size:15px;cursor:pointer">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===================== ADMIN ===================== -->
+  <sc-if value="{{ isAdminDash }}" hint-placeholder-val="{{ false }}">
+    <div style="min-height:100vh;padding:42px 52px;max-width:1560px;margin:0 auto;animation:aw-fade .25s ease">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
+        <div>
+          <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:30px;margin:0;letter-spacing:-0.01em">SUBMISSIONS</h2>
+          <div style="font-family:'Space Mono',monospace;font-size:13px;color:#8a9aa6;margin-top:4px">Aerowave School Safety Scorecard · stored on this device</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <button onClick="{{ exportCSV }}" style="background:#CBDB2A;color:#16314A;font-weight:700;border:none;border-radius:10px;padding:12px 20px;font-size:15px;cursor:pointer;display:flex;align-items:center;gap:8px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg> EXPORT CSV</button>
+          <button onClick="{{ exportJSON }}" style="background:#fff;color:#275674;border:1px solid #C6D2DC;border-radius:10px;padding:12px 18px;font-size:15px;font-weight:600;cursor:pointer">Backup</button>
+          <label style="background:#fff;color:#275674;border:1px solid #C6D2DC;border-radius:10px;padding:12px 18px;font-size:15px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center">Import<input type="file" accept="application/json,.json" onChange="{{ importJSON }}" style="display:none"></label>
+          <button onClick="{{ clearData }}" style="background:#fff;color:#CF4B33;border:1px solid rgba(207,75,51,0.35);border-radius:10px;padding:12px 18px;font-size:15px;cursor:pointer">Clear</button>
+          <button onClick="{{ closeAdmin }}" style="background:#fff;color:#5E7488;border:1px solid #D2DCE3;border-radius:10px;padding:12px 18px;font-size:15px;cursor:pointer">Close</button>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px">
+        <div style="background:#fff;border:1px solid #DCE4EA;border-radius:16px;padding:20px 22px;box-shadow:0 8px 22px rgba(39,86,116,0.06)"><div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.1em;color:#8a9aa6">TOTAL LEADS</div><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:38px;margin-top:6px;color:#16314A">{{ stats.total }}</div></div>
+        <div style="background:#fff;border:1px solid #DCE4EA;border-radius:16px;padding:20px 22px;box-shadow:0 8px 22px rgba(39,86,116,0.06)"><div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.1em;color:#5B9B1E">STRONG READINESS</div><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:38px;margin-top:6px;color:#16314A">{{ stats.strong }}</div></div>
+        <div style="background:#fff;border:1px solid #DCE4EA;border-radius:16px;padding:20px 22px;box-shadow:0 8px 22px rgba(39,86,116,0.06)"><div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.1em;color:#D99320">MODERATE RISK</div><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:38px;margin-top:6px;color:#16314A">{{ stats.moderate }}</div></div>
+        <div style="background:#fff;border:1px solid #DCE4EA;border-radius:16px;padding:20px 22px;box-shadow:0 8px 22px rgba(39,86,116,0.06)"><div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.1em;color:#CF4B33">HIDDEN GAPS</div><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:38px;margin-top:6px;color:#16314A">{{ stats.gaps }}</div></div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap">
+        <input value="{{ adminSearch }}" onChange="{{ onSearch }}" placeholder="Search name, district, or email…" style="flex:1;min-width:280px;padding:13px 16px;border-radius:11px;background:#fff;border:1.5px solid #D6DEE5;color:#16314A;font-size:15px" style-focus="border-color:#275674;outline:none">
+        <div style="display:flex;gap:8px">
+          <sc-for list="{{ filterTabs }}" as="tab" hint-placeholder-count="4">
+            <button onClick="{{ tab.onClick }}" style="{{ tab.style }}">{{ tab.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 340px;gap:22px;align-items:start">
+        <div style="background:#fff;border:1px solid #DCE4EA;border-radius:16px;overflow:hidden;box-shadow:0 8px 22px rgba(39,86,116,0.06)">
+          <sc-if value="{{ hasRows }}" hint-placeholder-val="{{ false }}">
+            <div style="overflow-x:auto">
+              <table style="width:100%;border-collapse:collapse;font-size:14px">
+                <thead><tr style="background:#F4F7F9;text-align:left;color:#8a9aa6;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.08em">
+                  <th style="padding:14px 16px;font-weight:400">NAME</th><th style="padding:14px 16px;font-weight:400">DISTRICT</th><th style="padding:14px 16px;font-weight:400">EMAIL</th><th style="padding:14px 16px;font-weight:400">MOBILE</th><th style="padding:14px 16px;font-weight:400">CUP</th><th style="padding:14px 16px;font-weight:400">SCORE</th><th style="padding:14px 16px;font-weight:400">CATEGORY</th><th style="padding:14px 16px;font-weight:400">DATE</th>
+                </tr></thead>
+                <tbody>
+                  <sc-for list="{{ rows }}" as="row" hint-placeholder-count="3">
+                    <tr style="border-top:1px solid #EDF1F4">
+                      <td style="padding:14px 16px;font-weight:600;color:#16314A">{{ row.fullName }}</td>
+                      <td style="padding:14px 16px;color:#3F5870">{{ row.org }}</td>
+                      <td style="padding:14px 16px;color:#5E7488">{{ row.email }}</td>
+                      <td style="padding:14px 16px;color:#5E7488;font-family:'Space Mono',monospace;font-size:13px">{{ row.mobile }}</td>
+                      <td style="padding:14px 16px;color:#3F5870">{{ row.tumblerLabel }}</td>
+                      <td style="padding:14px 16px;font-family:'Space Mono',monospace;font-weight:700;color:#16314A">{{ row.scoreStr }}</td>
+                      <td style="padding:14px 16px"><span style="{{ row.pillStyle }}">{{ row.category }}</span></td>
+                      <td style="padding:14px 16px;color:#8a9aa6;font-size:13px;white-space:nowrap">{{ row.dateStr }}</td>
+                    </tr>
+                  </sc-for>
+                </tbody>
+              </table>
+            </div>
+          </sc-if>
+          <sc-if value="{{ noRows }}" hint-placeholder-val="{{ true }}">
+            <div style="padding:70px 20px;text-align:center;color:#8a9aa6">
+              <div style="font-family:'Space Mono',monospace;font-size:14px;letter-spacing:0.08em">NO SUBMISSIONS YET</div>
+              <div style="font-size:14px;margin-top:8px">Completed scorecards will appear here.</div>
+            </div>
+          </sc-if>
+        </div>
+
+        <div style="background:#fff;border:1px solid #DCE4EA;border-radius:16px;padding:22px;box-shadow:0 8px 22px rgba(39,86,116,0.06)">
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;margin-bottom:4px;color:#16314A">TOP PRIORITIES</div>
+          <div style="font-family:'Space Mono',monospace;font-size:11px;color:#8a9aa6;letter-spacing:0.06em;margin-bottom:18px">FROM QUESTION 7</div>
+          <sc-if value="{{ hasConcerns }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <sc-for list="{{ topConcerns }}" as="c" hint-placeholder-count="3">
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px"><span style="color:#3F5870">{{ c.label }}</span><span style="font-family:'Space Mono',monospace;color:#275674;font-weight:700">{{ c.count }}</span></div>
+                  <div style="height:9px;border-radius:999px;background:#DCE4EA;overflow:hidden"><div style="height:100%;border-radius:999px;background:linear-gradient(90deg,#CBDB2A,#b3c318);width:{{ c.barWidth }}"></div></div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ noConcerns }}" hint-placeholder-val="{{ true }}">
+            <div style="font-size:14px;color:#8a9aa6">No priority data yet.</div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:#16314A;border:1px solid #275674;color:#fff;padding:14px 24px;border-radius:12px;font-size:15px;font-weight:600;box-shadow:0 18px 40px rgba(0,0,0,0.25);z-index:50;animation:aw-rise .25s ease">{{ toast }}</div>
+  </sc-if>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  KEY = 'aerowave_scorecard_v1';
+
+  CAT_COLOR = { 'Strong Readiness':'#5B9B1E', 'Moderate Risk':'#D99320', 'Hidden Safety Gaps':'#CF4B33' };
+  CAT_SOFT = { 'Strong Readiness':'rgba(91,155,30,0.12)', 'Moderate Risk':'rgba(217,147,32,0.12)', 'Hidden Safety Gaps':'rgba(207,75,51,0.12)' };
+  EXPLAIN = {
+    'Strong Readiness':"You're ahead of most districts. A quick verification keeps your coverage confirmed.",
+    'Moderate Risk':"Solid systems — but likely hidden gaps in coverage, response, or integration.",
+    'Hidden Safety Gaps':"Real risks in coverage and emergency coordination. Worth addressing now."
+  };
+  NEXT = {
+    'Strong Readiness':'Book a 15-minute coverage verification.',
+    'Moderate Risk':'Request a free Communication Review.',
+    'Hidden Safety Gaps':'Request a free, no-pressure assessment.'
+  };
+
+  QUESTIONS = [
+    { id:'q1', iconName:'radio', category:'In-Building Coverage',
+      text:'Can first responders communicate clearly inside every building?',
+      options:[ {label:'Very confident — verified recently',score:3},{label:"Somewhat — we assume it's fine",score:2},{label:'Not confident — known weak spots',score:1},{label:'Unsure',score:0} ] },
+    { id:'q2', iconName:'clock', category:'Coverage Testing',
+      text:'When was radio coverage last tested?',
+      options:[ {label:'Within 12 months',score:3},{label:'1–3 years ago',score:2},{label:'3+ years ago',score:1},{label:'Not sure',score:0} ] },
+    { id:'q3', iconName:'bus', category:'District-Wide Comms',
+      text:'Can buses, campuses, and ops teams talk during an emergency?',
+      options:[ {label:'Yes, district-wide',score:3},{label:'Mostly — some gaps',score:2},{label:"No — it's inconsistent",score:1},{label:'Not sure',score:0} ] },
+    { id:'q4', iconName:'pin', category:'Dead Zones',
+      text:'Any known radio dead zones on campus?',
+      options:[ {label:'None known',score:3},{label:'A few trouble spots',score:2},{label:'Yes — multiple areas',score:1},{label:'Never assessed',score:0} ] },
+    { id:'q5', iconName:'bell', category:'Emergency Response',
+      text:'How fast can staff trigger a lockdown alert?',
+      options:[ {label:'Instantly — clear process',score:3},{label:'Within minutes',score:2},{label:'Depends on the campus',score:1},{label:'No set process',score:0} ] },
+    { id:'q6', iconName:'layers', category:'System Integration',
+      text:'How integrated are comms, cameras, access, and alerts?',
+      options:[ {label:'Fully integrated',score:3},{label:'Partially',score:2},{label:'Mostly separate',score:1},{label:'Not sure',score:0} ] },
+    { id:'q7', iconName:'target', category:'Your Priority',
+      text:'Your biggest safety priority right now?',
+      options:[ {label:'Radio coverage',score:3},{label:'Campus security tech',score:3},{label:'Emergency alerting',score:3},{label:'Transportation comms',score:3},{label:'First responder readiness',score:3},{label:'Not sure yet',score:0} ] }
+  ];
+
+  state = {
+    screen:'landing',
+    form:{ fullName:'', org:'', email:'', mobile:'', consent:false },
+    formError:'',
+    answers:{},
+    qIndex:0,
+    tumbler:'black',
+    result:null,
+    adminAuthed:false,
+    adminPw:'',
+    adminPwError:'',
+    qrSrc:'',
+    adminSearch:'',
+    adminFilter:'all',
+    toast:''
+  };
+
+  componentDidMount(){ window.addEventListener('keydown', this.onKey); this.genQR(0); }
+  componentWillUnmount(){ window.removeEventListener('keydown', this.onKey); clearTimeout(this._t); clearTimeout(this._toast); }
+
+  genQR = (tries) => {
+    tries = tries || 0;
+    if(this.state.qrSrc) return;
+    if(typeof QRCode==='undefined'){ if(tries<60) setTimeout(()=>this.genQR(tries+1),150); return; }
+    try{
+      const holder=document.createElement('div');
+      new QRCode(holder,{text:'https://aerowavetech.com/appointment-gen',width:240,height:240,colorDark:'#16314A',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+      setTimeout(()=>{
+        const c=holder.querySelector('canvas'); const img=holder.querySelector('img');
+        let src='';
+        if(c){ try{ src=c.toDataURL('image/png'); }catch(e){} }
+        if(!src && img && img.src) src=img.src;
+        if(src) this.setState({qrSrc:src}); else if(tries<60) setTimeout(()=>this.genQR(tries+1),150);
+      },90);
+    }catch(e){ if(tries<60) setTimeout(()=>this.genQR(tries+1),200); }
+  };
+
+  token(){ try{ const t=new URLSearchParams(location.search).get('t'); return t?('?t='+encodeURIComponent(t)):''; }catch(e){ return ''; } }
+
+  ic(name){
+    const E=React.createElement;
+    const P=(d)=>E('path',{d,key:d});
+    const C=(cx,cy,r)=>E('circle',{cx,cy,r,key:cx+'_'+cy+'_'+r});
+    const map={
+      radio:[C(12,12,2),P('M16.24 7.76a6 6 0 0 1 0 8.49'),P('M7.76 16.24a6 6 0 0 1 0-8.49'),P('M19.07 4.93a10 10 0 0 1 0 14.14'),P('M4.93 19.07a10 10 0 0 1 0-14.14')],
+      clock:[C(12,12,9),P('M12 7v5l3 2')],
+      bus:[P('M5 16V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10M5 16h14M5 16v2M19 16v2M4 11h16'),C(8,13,1),C(16,13,1)],
+      pin:[P('M12 21s-6-5.33-6-10a6 6 0 0 1 12 0c0 4.67-6 10-6 10z'),C(12,11,2)],
+      bell:[P('M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9'),P('M13.7 21a2 2 0 0 1-3.4 0')],
+      layers:[P('M12 3l9 5-9 5-9-5 9-5z'),P('M3 13l9 5 9-5')],
+      target:[C(12,12,9),C(12,12,5),C(12,12,1)]
+    };
+    return E('svg',{width:30,height:30,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:1.7,strokeLinecap:'round',strokeLinejoin:'round'}, map[name]||[]);
+  }
+
+  loadSubs(){ try{ return JSON.parse(localStorage.getItem(this.KEY)||'[]'); }catch(e){ return []; } }
+  saveSub(rec){
+    const subs=this.loadSubs();
+    const em=(rec.email||'').toLowerCase();
+    const mo=(rec.mobile||'').replace(/\D/g,'');
+    const idx=subs.findIndex(r => (r.email||'').toLowerCase()===em || (mo && (r.mobile||'').replace(/\D/g,'')===mo));
+    if(idx>=0) subs[idx]=rec; else subs.push(rec);
+    localStorage.setItem(this.KEY, JSON.stringify(subs));
+  }
+
+  flash = (msg) => { this.setState({toast:msg}); clearTimeout(this._toast); this._toast=setTimeout(()=>this.setState({toast:''}),2600); };
+
+  start = () => this.setState({screen:'form'});
+  openAdmin = () => this.setState({screen:'admin', adminPwError:''});
+  closeAdmin = () => this.setState({screen:'landing'});
+  onAdminPw = (e) => this.setState({adminPw:e.target.value, adminPwError:''});
+  submitAdminPw = () => { if(this.state.adminPw==='aerowave'){ this.setState({adminAuthed:true, adminPw:'', adminPwError:''}); } else { this.setState({adminPwError:'Incorrect password. Try again.'}); } };
+  pickBlack = () => this.setState({tumbler:'black'});
+  pickNavy = () => this.setState({tumbler:'navy'});
+
+  onField = (e) => {
+    const t=e.target; const name=t.name; const val = t.type==='checkbox' ? t.checked : t.value;
+    this.setState(s => ({ form:{...s.form, [name]:val} }));
+  };
+
+  validate(){
+    const f=this.state.form;
+    if(!f.fullName.trim()) return 'Please enter your full name.';
+    if(!f.org.trim()) return 'Please enter your school district or organization.';
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.trim())) return 'Please enter a valid email address.';
+    if(f.mobile.trim() && f.mobile.replace(/\D/g,'').length<10) return 'Enter a valid mobile number or leave it blank.';
+    if(!f.consent) return 'Please agree to be contacted to continue.';
+    return '';
+  }
+  submitForm = () => {
+    const v=this.validate();
+    if(v){ this.setState({formError:v}); return; }
+    this.setState({formError:'', screen:'quiz', qIndex:0});
+  };
+
+  selectOption = (i) => {
+    const q=this.QUESTIONS[this.state.qIndex];
+    this.setState(s => ({ answers:{...s.answers, [q.id]:i} }));
+    clearTimeout(this._t);
+    this._t=setTimeout(() => {
+      if(this.state.qIndex >= this.QUESTIONS.length-1) this.finishQuiz();
+      else this.setState(s => ({ qIndex:s.qIndex+1 }));
+    }, 360);
+  };
+  next = () => {
+    const q=this.QUESTIONS[this.state.qIndex];
+    if(this.state.answers[q.id]==null) return;
+    clearTimeout(this._t);
+    if(this.state.qIndex >= this.QUESTIONS.length-1) this.finishQuiz();
+    else this.setState(s => ({ qIndex:s.qIndex+1 }));
+  };
+  prev = () => {
+    clearTimeout(this._t);
+    if(this.state.qIndex===0){ this.setState({screen:'form'}); return; }
+    this.setState(s => ({ qIndex:s.qIndex-1 }));
+  };
+
+  finishQuiz = () => {
+    const f=this.state.form, ans=this.state.answers, Q=this.QUESTIONS;
+    let total=0; const answers={}; const byq={};
+    Q.forEach(q => { const i=ans[q.id]; const o=q.options[i]; const sc=o?o.score:0; total+=sc; answers[q.id]=o?o.label:''; byq[q.id]=sc; });
+    const category = total>=17 ? 'Strong Readiness' : total>=11 ? 'Moderate Risk' : 'Hidden Safety Gaps';
+    const tumblerLabel = this.state.tumbler==='navy' ? 'Navy' : 'Black';
+    const record={ id:'aw_'+Date.now(), ts:Date.now(), fullName:f.fullName.trim(), org:f.org.trim(), email:f.email.trim(), mobile:f.mobile.trim(), tumbler:tumblerLabel, answers, total, category };
+    this.saveSub(record);
+
+    const color=this.CAT_COLOR[category], soft=this.CAT_SOFT[category];
+    const cov=byq.q1+byq.q2+byq.q4, resp=byq.q3+byq.q5, integ=byq.q6;
+    const areas=[ {label:'Radio Coverage',raw:cov,max:9},{label:'Emergency Response',raw:resp,max:6},{label:'System Integration',raw:integ,max:3} ]
+      .map(a => ({ label:a.label, score:a.raw+'/'+a.max, pct:Math.round(a.raw/a.max*100)+'%', color }));
+    const deg=Math.round(total/21*360);
+    const result={
+      total, category, color, softColor:soft,
+      ringBg:'conic-gradient('+color+' '+deg+'deg, #DCE4EA 0)',
+      firstName:(f.fullName.trim().split(/\s+/)[0]||'there'),
+      org:f.org.trim()||'your district',
+      name:f.fullName.trim(),
+      areas, explanation:'Your district scored '+total+'/21 — '+category+'. '+this.EXPLAIN[category], nextStep:this.NEXT[category]
+    };
+    this.setState({ result, screen:'results' });
+  };
+
+  restart = () => { clearTimeout(this._t); this.setState({ screen:'landing', form:{ fullName:'', org:'', email:'', mobile:'', consent:false }, answers:{}, qIndex:0, result:null, formError:'' }); };
+
+  onSearch = (e) => this.setState({ adminSearch:e.target.value });
+
+  exportCSV = () => {
+    const subs=this.loadSubs();
+    if(!subs.length){ this.flash('No submissions to export yet.'); return; }
+    const head=['Submitted','Full Name','District','Email','Mobile','Cup','Q1','Q2','Q3','Q4','Q5','Q6','Q7','Score','Category'];
+    const esc=v => '"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+    const lines=[head.join(',')];
+    subs.forEach(r => { lines.push([ new Date(r.ts).toISOString(), r.fullName, r.org, r.email, r.mobile, r.tumbler||'', r.answers.q1, r.answers.q2, r.answers.q3, r.answers.q4, r.answers.q5, r.answers.q6, r.answers.q7, r.total, r.category ].map(esc).join(',')); });
+    const blob=new Blob([lines.join('\n')],{type:'text/csv'});
+    const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='aerowave-scorecard-'+new Date().toISOString().slice(0,10)+'.csv'; a.click(); URL.revokeObjectURL(url);
+    this.flash('Exported '+subs.length+' submission'+(subs.length>1?'s':'')+'.');
+  };
+  clearData = () => { if(window.confirm('Delete ALL submissions on this device? This cannot be undone.')){ localStorage.removeItem(this.KEY); this.flash('All submissions cleared.'); this.forceUpdate(); } };
+
+  exportJSON = () => {
+    const subs=this.loadSubs();
+    if(!subs.length){ this.flash('No submissions to back up yet.'); return; }
+    const blob=new Blob([JSON.stringify(subs,null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='aerowave-scorecard-backup-'+new Date().toISOString().slice(0,10)+'.json'; a.click(); URL.revokeObjectURL(url);
+    this.flash('Backed up '+subs.length+' record'+(subs.length>1?'s':'')+'.');
+  };
+  importJSON = (e) => {
+    const file=e.target.files && e.target.files[0]; if(!file){ return; }
+    const reader=new FileReader();
+    reader.onload=() => {
+      try{
+        const data=JSON.parse(reader.result);
+        if(!Array.isArray(data)) throw new Error('bad');
+        const map={};
+        this.loadSubs().forEach(r => { map[(r.email||'').toLowerCase()||r.id]=r; });
+        data.forEach(r => { if(r && (r.email||r.id)) map[(r.email||'').toLowerCase()||r.id]=r; });
+        const merged=Object.values(map).sort((a,b)=>(a.ts||0)-(b.ts||0));
+        localStorage.setItem(this.KEY, JSON.stringify(merged));
+        this.flash('Imported '+data.length+' record'+(data.length===1?'':'s')+' · '+merged.length+' total.');
+        this.forceUpdate();
+      }catch(err){ this.flash('Invalid backup file.'); }
+    };
+    reader.readAsText(file);
+    e.target.value='';
+  };
+
+  onKey = (e) => {
+    const s=this.state.screen;
+    if(s==='admin'){ if(e.key==='Escape'){ this.closeAdmin(); return; } if(!this.state.adminAuthed && e.key==='Enter'){ e.preventDefault(); this.submitAdminPw(); } return; }
+    if(s==='landing'){
+      if(e.key==='ArrowLeft'){ this.pickBlack(); return; }
+      if(e.key==='ArrowRight'){ this.pickNavy(); return; }
+      if(e.key==='Enter'||e.key===' '){ e.preventDefault(); this.start(); }
+      return;
+    }
+    if(s==='form'){ if(e.key==='Enter'){ const tag=(e.target.tagName||'').toLowerCase(); if(tag!=='textarea'){ e.preventDefault(); this.submitForm(); } } return; }
+    if(s==='quiz'){
+      const q=this.QUESTIONS[this.state.qIndex];
+      if(/^[1-9]$/.test(e.key)){ const i=+e.key-1; if(i<q.options.length){ e.preventDefault(); this.selectOption(i); } }
+      else if(e.key==='Enter'||e.key==='ArrowRight'){ e.preventDefault(); this.next(); }
+      else if(e.key==='ArrowLeft'){ e.preventDefault(); this.prev(); }
+      return;
+    }
+    if(s==='results'){ if(e.key==='Enter'||e.key.toLowerCase()==='r'){ e.preventDefault(); this.restart(); } return; }
+  };
+
+  renderVals(){
+    const s=this.state, Q=this.QUESTIONS;
+    const screen=s.screen;
+    const tk=this.token();
+
+    const BASE_CARD="display:flex;align-items:center;gap:20px;padding:22px 24px;border-radius:16px;background:#fff;border:2px solid #DCE4EA;cursor:pointer;transition:all .16s ease;box-shadow:0 4px 14px rgba(39,86,116,0.05)";
+    const SEL_CARD="display:flex;align-items:center;gap:20px;padding:22px 24px;border-radius:16px;background:rgba(203,219,42,0.16);border:2px solid #CBDB2A;cursor:pointer;transition:all .16s ease;box-shadow:0 0 0 3px rgba(203,219,42,0.2),0 14px 30px rgba(39,86,116,0.12)";
+    const BASE_BADGE="flex:none;width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-weight:700;font-size:18px;background:#EEF2F5;color:#5E7488;border:1px solid #DCE4EA";
+    const SEL_BADGE="flex:none;width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-weight:700;font-size:18px;background:#CBDB2A;color:#16314A;border:1px solid #CBDB2A";
+
+    const q=Q[s.qIndex];
+    const sel=s.answers[q.id];
+    const currentOptions=q.options.map((o,i) => ({
+      label:o.label, badge:String(i+1), selected:sel===i,
+      onSelect:() => this.selectOption(i),
+      cardStyle: sel===i ? SEL_CARD : BASE_CARD,
+      badgeStyle: sel===i ? SEL_BADGE : BASE_BADGE
+    }));
+    const isLast = s.qIndex===Q.length-1;
+    const canNext = sel!=null;
+    const nextBase="display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;border:none;border-radius:11px;padding:14px 26px;cursor:pointer;transition:opacity .15s";
+    const nextStyle = canNext ? nextBase+";background:#CBDB2A;color:#16314A;box-shadow:0 10px 24px rgba(203,219,42,0.4)" : nextBase+";background:#E3E9EE;color:#9AAAB8;cursor:default";
+
+    // tumbler picker styles
+    const tileBase="display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px 12px 14px;border-radius:18px;cursor:pointer;transition:all .16s ease;background:#F6F8FA;border:2px solid #E1E8EE";
+    const tileSel="display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px 12px 14px;border-radius:18px;cursor:pointer;transition:all .16s ease;background:#fff;border:2px solid #CBDB2A;box-shadow:0 0 0 3px rgba(203,219,42,0.22),0 10px 24px rgba(39,86,116,0.1)";
+    const dotBase="width:16px;height:16px;border-radius:50%;border:2px solid #C2CDD6;display:inline-block";
+    const dotSel="width:16px;height:16px;border-radius:50%;border:5px solid #CBDB2A;background:#16314A;display:inline-block";
+    const swBase="font-family:'Manrope',sans-serif;font-weight:700;font-size:13px;padding:7px 16px;border-radius:9px;cursor:pointer;background:rgba(255,255,255,0.12);color:#cfe0ec;border:1px solid rgba(255,255,255,0.25)";
+    const swSel="font-family:'Manrope',sans-serif;font-weight:700;font-size:13px;padding:7px 16px;border-radius:9px;cursor:pointer;background:#CBDB2A;color:#16314A;border:1px solid #CBDB2A";
+
+    // admin
+    const subs=this.loadSubs();
+    const stats={ total:subs.length,
+      strong:subs.filter(r=>r.category==='Strong Readiness').length,
+      moderate:subs.filter(r=>r.category==='Moderate Risk').length,
+      gaps:subs.filter(r=>r.category==='Hidden Safety Gaps').length };
+    const term=s.adminSearch.trim().toLowerCase();
+    let list=subs.slice().reverse();
+    if(s.adminFilter!=='all') list=list.filter(r=>r.category===s.adminFilter);
+    if(term) list=list.filter(r=>[r.fullName,r.org,r.email].join(' ').toLowerCase().includes(term));
+    const pill=(cat)=>"padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;background:"+this.CAT_SOFT[cat]+";color:"+this.CAT_COLOR[cat]+";border:1px solid "+this.CAT_COLOR[cat];
+    const rows=list.map(r => ({ ...r, scoreStr:r.total+'/21', campusesStr:r.campuses||'—', tumblerLabel:r.tumbler||'—',
+      pillStyle:pill(r.category),
+      dateStr:new Date(r.ts).toLocaleString([], {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}) }));
+
+    const counts={};
+    subs.forEach(r => { const p=r.answers && r.answers.q7; if(p && p!=='Not sure yet') counts[p]=(counts[p]||0)+1; });
+    const maxC=Math.max(1,...Object.values(counts));
+    const topConcerns=Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([label,count]) => ({ label, count, barWidth:Math.round(count/maxC*100)+'%' }));
+
+    const TAB_BASE="background:#fff;color:#5E7488;border:1px solid #D2DCE3;border-radius:9px;padding:10px 16px;font-size:14px;font-weight:600;cursor:pointer";
+    const TAB_ACTIVE="background:#275674;color:#fff;border:1px solid #275674;border-radius:9px;padding:10px 16px;font-size:14px;font-weight:700;cursor:pointer";
+    const tabDefs=[['all','All'],['Strong Readiness','Strong'],['Moderate Risk','Moderate'],['Hidden Safety Gaps','Gaps']];
+    const filterTabs=tabDefs.map(([val,label]) => ({ label, onClick:()=>this.setState({adminFilter:val}), style: s.adminFilter===val ? TAB_ACTIVE : TAB_BASE }));
+
+    const isNavy=s.tumbler==='navy';
+    return {
+      isLanding:screen==='landing', isForm:screen==='form', isQuiz:screen==='quiz', isResults:screen==='results',
+      isAdminLogin:screen==='admin' && !s.adminAuthed, isAdminDash:screen==='admin' && s.adminAuthed,
+      adminPw:s.adminPw, adminPwError:s.adminPwError, onAdminPw:this.onAdminPw, submitAdminPw:this.submitAdminPw,
+      qrSrc:s.qrSrc, hasQR:!!s.qrSrc, noQR:!s.qrSrc,
+      start:this.start, openAdmin:this.openAdmin, closeAdmin:this.closeAdmin, restart:this.restart,
+      form:s.form, onField:this.onField, formError:s.formError, submitForm:this.submitForm,
+      // assets
+      logoSrc:'assets/aerowave-logo-white.webp'+tk,
+      tumblerBlackSrc:'assets/tumbler-black.png'+tk,
+      tumblerNavySrc:'assets/tumbler-navy.png'+tk,
+      selectedTumblerSrc:(isNavy?'assets/tumbler-navy.png':'assets/tumbler-black.png')+tk,
+      // picker
+      pickBlack:this.pickBlack, pickNavy:this.pickNavy,
+      blackTileStyle:isNavy?tileBase:tileSel, navyTileStyle:isNavy?tileSel:tileBase,
+      blackDot:isNavy?dotBase:dotSel, navyDot:isNavy?dotSel:dotBase,
+      resBlackSw:isNavy?swBase:swSel, resNavySw:isNavy?swSel:swBase,
+      tumblerLabel:isNavy?'Navy':'Black',
+      // quiz
+      qKey:'q'+s.qIndex, qNumber:s.qIndex+1, totalQ:Q.length, qText:q.text, qCategory:q.category,
+      questionIcon:this.ic(q.iconName), currentOptions, optionCount:q.options.length,
+      progressPct:Math.round((s.qIndex+1)/Q.length*100)+'%',
+      prev:this.prev, next:this.next, nextLabel:isLast?'RESULTS':'NEXT', nextStyle,
+      // results
+      result:s.result||{},
+      // admin
+      stats, rows, hasRows:rows.length>0, noRows:rows.length===0,
+      adminSearch:s.adminSearch, onSearch:this.onSearch, filterTabs,
+      exportCSV:this.exportCSV, clearData:this.clearData, exportJSON:this.exportJSON, importJSON:this.importJSON,
+      topConcerns, hasConcerns:topConcerns.length>0, noConcerns:topConcerns.length===0,
+      toast:s.toast
+    };
+  }
+}
+</script>
+</body>
+</html>
